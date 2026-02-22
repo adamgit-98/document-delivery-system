@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document Tracking System</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container mt-5">
+        <h1 class="text-center mb-4">Document Tracking System</h1>
+
+        <!-- Success/Failure Messages -->
+        <div id="responseMessage" class="alert d-none"></div>
+
+        <!-- Add Document Form -->
+        <div class="card">
+            <div class="card-header">
+                <h2>Add New Document</h2>
+            </div>
+            <div class="card-body">
+                <form action="add_document.php" method="POST">
+                    <div class="mb-3">
+                        <label for="documentName" class="form-label">Document Name</label>
+                        <input type="text" class="form-control" id="documentName" name="documentName" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="documentDescription" class="form-label">Document Description</label>
+                        <textarea class="form-control" id="documentDescription" name="documentDescription" rows="3" required></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label for="senderName" class="form-label">Sender Name</label>
+                        <input type="text" class="form-control" id="senderName" name="senderName" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="senderPhone" class="form-label">Sender Phone</label>
+                        <input type="tel" class="form-control" id="senderPhone" name="senderPhone">
+                    </div>
+                    <div class="mb-3">
+                        <label for="senderEmail" class="form-label">Sender Email</label>
+                        <input type="email" class="form-control" id="senderEmail" name="senderEmail" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="senderLocation" class="form-label">Sender Location</label>
+                        <select class="form-select" id="senderLocation" name="senderLocation" required>
+                            <option value="BRP">BRP</option>
+                            <option value="SAP">SAP</option>
+                            <option value="SAO">SAO</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="recipientName" class="form-label">Recipient Name</label>
+                        <input type="text" class="form-control" id="recipientName" name="recipientName" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="recipientPhone" class="form-label">Recipient Phone</label>
+                        <input type="tel" class="form-control" id="recipientPhone" name="recipientPhone">
+                    </div>
+                    <div class="mb-3">
+                        <label for="recipientEmail" class="form-label">Recipient Email</label>
+                        <input type="email" class="form-control" id="recipientEmail" name="recipientEmail" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="recipientLocation" class="form-label">Recipient Location</label>
+                        <select class="form-select" id="recipientLocation" name="recipientLocation" required>
+                            <option value="BRP">BRP</option>
+                            <option value="SAP">SAP</option>
+                            <option value="SAO">SAO</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Submit</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Update Status Form -->
+        <div class="card mt-4">
+            <div class="card-header">
+                <h2>Update Document Status</h2>
+            </div>
+            <div class="card-body">
+                <form action="update_status.php" method="POST">
+                    <div class="mb-3">
+                        <label for="EAN13Barcode" class="form-label">EAN13 Barcode</label>
+                        <input type="text" class="form-control" id="EAN13Barcode" name="EAN13Barcode" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="currentPosition" class="form-label">Current Position</label>
+                        <select class="form-select" id="currentPosition" name="currentPosition" required>
+                            <option value="Driver">Driver</option>
+                            <option value="Security">Security</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="currentLocation" class="form-label">Current Location</label>
+                        <select class="form-select" id="currentLocation" name="currentLocation" required>
+                            <option value="BRP">BRP</option>
+                            <option value="SAP">SAP</option>
+                            <option value="SAO">SAO</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-success">Update Status</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Verify Document Receipt Form -->
+        <div class="card mt-4">
+            <div class="card-header">
+                <h2>Verify Document Received</h2>
+            </div>
+            <div class="card-body">
+                <form action="verify_received.php" method="POST">
+                    <div class="mb-3">
+                        <label for="EAN13Barcode" class="form-label">EAN13 Barcode</label>
+                        <input type="text" class="form-control" id="EAN13Barcode" name="EAN13Barcode" required>
+                    </div>
+                    <button type="submit" class="btn btn-info">Verify Received</button>
+                </form>
+            </div>
+        </div>
+    </div> <!-- container -->
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta2/dist/js/bootstrap.min.js"></script>
+    
+    <!-- JavaScript for response messages -->
+    <script>
+        // Example function to show a success message after form submission
+        function showResponseMessage(message, isSuccess) {
+            const responseMessage = document.getElementById("responseMessage");
+            responseMessage.classList.remove('d-none');
+            responseMessage.classList.add(isSuccess ? 'alert-success' : 'alert-danger');
+            responseMessage.innerText = message;
+        }
+
+        // You can call showResponseMessage from PHP after the form submission (or use AJAX).
+    </script>
+</body>
+
+</html>
